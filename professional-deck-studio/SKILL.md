@@ -1,6 +1,6 @@
 ---
 name: professional-deck-studio
-description: Use when creating professional deck content, slides, reports, memos, one-pagers, proposals, reviewing storyline or aesthetics, or improving consulting-style executive documents.
+description: Use when creating or improving professional deck content, slides, investor and fundraising pitch decks, investment cases, reports, memos, one-pagers, proposals, or consulting-style executive documents, including storyline and aesthetic reviews.
 ---
 
 # Professional Deck Studio
@@ -10,6 +10,8 @@ Comprehensive workflow for professional decks. This skill contains the full McKi
 ## Bundled Content Method
 
 For content work, read `references/mckinsey-slide-craft-full.md`. It is the full integrated McKinsey Slide Craft method and is the source of truth for deck content, storyline, SCR, Pyramid Principle, action titles, evidence framing, and content QA.
+
+For deck architecture work, also read `references/mckinsey-deck-structure-patterns.md` when creating or restructuring a ghost deck, comparing a deck with consulting examples, or selecting an evidence-backed storyline archetype. Treat the archetypes as adaptive patterns under the bundled content method, never as fixed page templates.
 
 ## Dependency Bootstrap
 
@@ -136,14 +138,17 @@ Choose exactly one primary mode from the user's request. If the user asks for mu
 Read and apply `references/mckinsey-slide-craft-full.md`.
 
 1. Clarify only high-impact missing details: audience, decision the deck should drive, page count, presentation context, available evidence, constraints, and language.
-2. Build a ghost deck before detailed slides. Use SCR and Pyramid Principle.
-3. For each slide, specify:
+2. When the task concerns deck architecture, read `references/mckinsey-deck-structure-patterns.md` and select the closest evidence-backed pattern as a starting hypothesis.
+3. State the governing thought, organize its supporting pillars with the Pyramid Principle, and build a title-only ghost deck using SCR before drafting detailed slides.
+4. Adapt, merge, split, add, or remove pages until the ghost deck is the shortest complete argument for the audience and decision. Do not force the selected pattern onto the content.
+5. For each slide, specify:
    - action title as a complete sentence
    - one message the slide proves
+   - storyline role or section question it answers
    - suggested exhibit type
    - required evidence/source
    - speaker intent
-4. Output structured deck content. Do not create visual slide files in this mode unless the user explicitly switches to Create Slides.
+6. Output structured deck content. Do not create visual slide files in this mode unless the user explicitly switches to Create Slides.
 
 ## Create Slides
 
@@ -179,6 +184,8 @@ Read and apply `references/mckinsey-slide-craft-full.md`. Evaluate:
 - Is the executive summary a true summary of findings, not an agenda?
 - Is the evidence credible, current enough for the use case, and explicit about the "so what"?
 
+When the user asks specifically about structure, storyline architecture, or use of consulting examples, also read `references/mckinsey-deck-structure-patterns.md`. Evaluate whether the deck uses the right archetype, whether each section answers a management question, whether the analysis progresses through proof rather than repeating the same conclusion, and whether the core story is the shortest complete argument.
+
 Report structural issues first, then slide-level issues, then polish. Rewrite weak titles instead of only describing the problem.
 
 ## Review Slides
@@ -207,7 +214,7 @@ When a change is important, show before/after pairs for titles, ordering, or vis
 
 Before calling the work complete:
 
-- Content QA: action-title story passes, one-message-per-slide passes, executive summary is recommendation-led, evidence supports claims, and every slide answers "so what?"
+- Content QA: archetype fit is intentional, the ghost deck is the shortest complete argument, action-title story passes, one-message-per-slide passes, executive summary is recommendation-led, evidence supports claims, and every slide answers "so what?"
 - Slide QA: no obvious AI slop, no incoherent overlap, text is readable, visual hierarchy is clear, and design is consistent.
 - HTML QA: render the deck, capture screenshots, and check console errors when producing slide files.
 - Export QA: export PDF/PPTX only if requested; for editable PPTX, verify the deck followed editable constraints before export.
