@@ -13,6 +13,14 @@ For content work, read `references/mckinsey-slide-craft-full.md`. It is the full
 
 For deck architecture work, also read `references/mckinsey-deck-structure-patterns.md` when creating or restructuring a ghost deck, comparing a deck with consulting examples, or selecting an evidence-backed storyline archetype. Treat the archetypes as adaptive patterns under the bundled content method, never as fixed page templates.
 
+For full-deck creation, material restructuring, or production in multiple batches, also read:
+
+- `references/deck-blueprint-contract.md` for the mandatory pre-design source of truth;
+- `references/batch-production-contract.md` for batch boundaries, narrative continuity, and change control; and
+- `references/blueprint-qa-rubric.md` for architecture, slide-contract, evidence, and freeze checks.
+
+Start from `assets/deck-blueprint-template.md`, `assets/evidence-register-template.csv`, `assets/batch-manifest-template.md`, and `assets/change-log-template.md` rather than recreating these structures.
+
 ## Dependency Bootstrap
 
 `huashu-design`, `hallmark`, and `generate-image` are runtime dependencies for their corresponding work. Before using a required dependency, check whether it is available in the current skill list or on disk. If a required dependency is missing, attempt this bootstrap first; continue with a reduced fallback only if install is impossible or the user declines approval.
@@ -45,7 +53,7 @@ Use alongside `huashu-design` for visual direction and anti-AI-slop discipline i
 
 Apply the three skills in this order for visual deck work:
 
-1. **Professional Deck Studio** owns storyline, evidence framing, content approval, and the selected template/theme.
+1. **Professional Deck Studio** owns the approved Deck Blueprint: brief, storyline, evidence framing, slide contracts, design intent, batch plan, change control, and the selected template/theme.
 2. **Hallmark** owns visual intent: choose a slide-appropriate exhibit structure, avoid generic card grids and decorative filler, preserve copy honesty, and run a pre-emit critique.
 3. **Huashu Design** owns HTML-first slide implementation, asset handling, rendering, editable-PPTX constraints, and export verification.
 
@@ -71,6 +79,8 @@ Use for non-technical visual assets such as hero images, conceptual illustration
 ## Template / Theme Selection
 
 For any final artifact with visual or document formatting, determine the template or theme before creating, reviewing, or improving the output. This applies to `Create Slides`, `Create Documents / Reports`, `Review Slides`, and `Improve Slides`.
+
+For a full-deck workflow, select the template during Deck Blueprint development and record the template path, assets, fixed components, editable-PPTX constraints, and allowed visual variations before freezing the blueprint. Template selection may follow architecture approval, but it must precede blueprint approval and showcase production.
 
 For `Review Slides` or localized `Improve Slides` on an existing artifact, treat the artifact's current template, brand system, and visual grammar as the selected baseline unless the user explicitly requests a redesign or supplies a replacement template. Do not pause to request a template merely to review an existing deck.
 
@@ -120,39 +130,39 @@ If the user provides a template name, path, or repo that cannot be found or acce
 
 Do not use PHE style, PHE templates, or PHE assets unless the user explicitly asks for PHE or selects the `phe` template.
 
-## Content-First Creation Loop
+## Content-First and Blueprint Freeze Loop
 
-For any final document creation request, the user must explicitly confirm the content before producing the final artifact. This applies to decks, slides, reports, memos, one-pagers, proposals, briefs, and any other professional document.
+Require explicit content confirmation before producing any final artifact. Treat chat history, uploaded files, existing drafts, outlines, and prior assistant messages as candidate material until the user identifies or approves the source of truth.
 
-Do not assume any content is approved. Chat history, uploaded files, existing drafts, outlines, previous assistant messages, or the latest available content are only candidate source material until the user explicitly approves what should become the source of truth.
+For a new deck of five or more slides, a material full-deck restructure, or any multi-batch production, require two distinct checkpoints:
 
-Content is approved only when the user clearly confirms it, for example:
+1. **Architecture approval** — Approve the brief, evidence readiness, archetype decision, narrative architecture, and title-only ghost deck.
+2. **Blueprint approval** — Approve the detailed content, data, caveats, exhibit specification, design decision, speaker narrative, transitions, batch plan, and change-control record for every slide.
 
-- `approved`
-- `konten sudah oke`
-- `lanjut pakai konten ini`
-- `gunakan content draft ini`
-- another explicit instruction with the same meaning
+Do not treat architecture approval as permission to begin visual production. Begin showcase or slide implementation only when the Deck Blueprint records `Blueprint status: APPROVED — FROZEN FOR DESIGN`.
 
-If there are multiple possible content sources, ask which one should be the source of truth before drafting or revising. If the user asks to create a final artifact and explicitly approved content does not already exist, run `Create Content` first. After drafting the content, ask:
+For localized work affecting fewer than five slides without changing the governing argument, preserve the existing architecture and create or update only the affected slide contracts. For non-slide documents, retain one explicit content-approval checkpoint unless a more detailed contract is required by the selected template.
+
+Recognize approval only from clear confirmation such as `approved`, `konten sudah oke`, `lanjut pakai blueprint ini`, `gunakan content draft ini`, or an equivalent instruction. If multiple possible content sources exist, identify the intended source of truth before drafting or revising.
+
+For the architecture checkpoint, ask:
 
 ```text
-Apakah konten ini sudah baik untuk dilanjutkan ke pembuatan dokumen, atau perlu disesuaikan?
+Apakah archetype, alur narasi, dan title-only ghost deck ini sudah disetujui untuk dikembangkan menjadi Deck Blueprint lengkap?
 ```
 
-Loop until the user confirms the content is good:
+For the blueprint checkpoint, ask:
 
-1. Create the content draft using the bundled McKinsey-style content method.
-2. Ask whether the content is approved or needs adjustment.
-3. If the user requests changes, revise the content and ask again.
-4. Proceed to slides, report, memo, one-pager, proposal, or other document creation only after the user confirms the content is good.
+```text
+Apakah Deck Blueprint ini sudah final dan dapat dibekukan sebagai source of truth untuk desain?
+```
 
-Do not create final slide/document output from unapproved content unless the user explicitly says to skip content approval or asks for a rough prototype. If bypassing approval:
+Loop until the applicable checkpoint is approved. Do not create final slide or document output from unapproved content unless the user explicitly requests a rough prototype or asks to bypass approval. Under that bypass:
 
-1. Record `Approval status: bypassed for rough prototype`.
-2. Label the output as a rough prototype and do not describe it as final or production-ready.
-3. Run required internal structure and QA checks without creating an approval pause.
-4. Treat archetype and content decisions as provisional assumptions until the user approves them.
+1. Record `Approval status: bypassed for rough prototype` and `Blueprint status: PROVISIONAL`.
+2. Complete a provisional Deck Blueprint before multi-slide implementation.
+3. Label every artifact as a rough prototype; do not describe it as final or production-ready.
+4. Run the applicable internal structure and QA checks without creating an approval pause.
 
 ## Mode Router
 
@@ -160,7 +170,7 @@ Choose exactly one primary mode from the user's request. If the user asks for mu
 
 | Mode | Use When | Output |
 | --- | --- | --- |
-| Create Content | User wants the deck narrative, outline, storyline, ghost deck, slide messages, or content draft | Structured deck content only; no visual slide files |
+| Create Content | User wants the deck narrative, outline, storyline, ghost deck, slide messages, or content draft | Architecture record and, for full-deck work, a detailed Deck Blueprint; no visual slide files |
 | Create Slides | User wants visual slides, a deck file, HTML deck, PDF/PPTX export, or slides from explicitly approved content | HTML-first slide deck; PDF/PPTX only if requested |
 | Create Documents / Reports | User wants a report, memo, one-pager, proposal, brief, or non-slide document | Final document built only from explicitly approved content |
 | Review Content | User asks to review the story, logic, content, title quality, evidence, or executive narrative | Content findings and concrete rewrites |
@@ -201,6 +211,38 @@ When this gate applies, do not proceed to detailed slide writing or visual desig
 
 Do not confuse the deck archetype with Hallmark's visual macrostructure. The deck archetype controls the argument and proof sequence; Hallmark controls slide-level visual composition.
 
+## Mandatory Deck Blueprint Gate
+
+Run this gate after architecture approval and before any showcase, detailed visual styling, HTML implementation, or slide-batch production.
+
+Apply the gate to:
+
+- new decks of five or more slides;
+- material full-deck or section-architecture restructuring;
+- production divided into two or more batches;
+- deck improvements that change the governing question, proof sequence, recommendation, or decision ask; and
+- any final deck whose content, evidence, or exhibit intent is not already documented slide by slide.
+
+Do not require a full new blueprint for export-only work, visual polish that preserves content, or isolated changes to fewer than five slides. Update only the affected slide contracts and record the local change.
+
+Read `references/deck-blueprint-contract.md` and `references/blueprint-qa-rubric.md`. Build the blueprint from `assets/deck-blueprint-template.md` and the evidence register from `assets/evidence-register-template.csv`.
+
+Complete the following sequence:
+
+1. Lock the deck brief: audience, governing question, required decision, presentation setting, scope, format, template, language, data cut-off, and success criteria.
+2. Build the evidence foundation: source inventory, KPI definitions, calculations, reconciliation issues, evidence status, limitations, data gaps, and permitted claims.
+3. Record the selected archetype, governing proof sequence, borrowed modules, rejected alternative, and risk of narrative drift.
+4. Define the governing thought, SCR or equivalent answer-led arc, supporting pillars, section questions, and executive-summary mapping.
+5. Finalize the title-only ghost deck and test its horizontal logic.
+6. Complete one Detailed Slide Contract for every slide, including content, data, evidence IDs, caveats, exhibit specification, design decision, speaker narrative, and transitions.
+7. Record the visual grammar decision: template components, hierarchy, chart and table grammar, color meaning, evidence labels, showcase choices, and prohibited patterns.
+8. Group slides into batch manifests. Default to exactly three slides per batch for multi-batch production unless the user specifies another size. Record the chosen batch size in the blueprint.
+9. Create the change log and state which changes require reopening architecture or blueprint approval.
+10. Run `scripts/validate_blueprint.py` with the evidence register, then apply `references/blueprint-qa-rubric.md`.
+11. Obtain explicit blueprint approval and set `Blueprint status: APPROVED — FROZEN FOR DESIGN`.
+
+Treat the frozen Deck Blueprint as the content and design-intent contract. Do not change action titles, claims, numbers, evidence status, slide order, or exhibit logic during implementation without logging and approving the change.
+
 ## Create Content
 
 Read and apply `references/mckinsey-slide-craft-full.md`.
@@ -210,28 +252,52 @@ Read and apply `references/mckinsey-slide-craft-full.md`.
 3. State the governing thought and organize its supporting pillars with the Pyramid Principle.
 4. When the archetype gate applies, build the title-only ghost deck from the selected archetype's management questions. Otherwise, preserve the existing architecture and build only the requested local content. Use SCR or an equivalent answer-led arc wherever a multi-slide story is in scope.
 5. Adapt, merge, split, add, or remove pages until the ghost deck is the shortest complete argument for the audience and decision. Do not force the selected pattern onto the content.
-6. For each slide, specify:
-   - action title as a complete sentence
-   - one message the slide proves
-   - storyline role or section question it answers
-   - suggested exhibit type
-   - required evidence/source
-   - speaker intent
-7. When the archetype gate applies, present its decision record with the ghost deck for content approval. Otherwise, present only the requested content or scoped ghost deck. Skip the approval pause only under the documented rough-prototype bypass.
-8. Output structured deck content. Do not create visual slide files in this mode unless the user explicitly switches to Create Slides.
+6. When the Mandatory Deck Blueprint Gate applies, present the architecture decision record and ghost deck for architecture approval before expanding the slide bodies.
+7. Build the complete Deck Blueprint from `assets/deck-blueprint-template.md`. Specify every field required by `references/deck-blueprint-contract.md`; do not leave exhibit choice, key content, data interpretation, or narrative transitions for the design batch to invent.
+8. Build and reconcile the evidence register. Separate observed, calculated, provisional, scenario, assumption, candidate, hold, effective, and contextual evidence.
+9. Define the visual grammar and batch plan at intent level without producing visual slide files.
+10. Validate the blueprint and obtain blueprint approval. Freeze it before switching to Create Slides.
+11. For localized work outside the full Blueprint Gate, complete only the affected slide contracts and immediate narrative-context check.
+12. Output structured deck content and approval status. Do not create visual slide files in this mode unless the user explicitly switches to Create Slides or invokes the rough-prototype bypass.
 
 ## Create Slides
 
 Use `hallmark` and `huashu-design`; run Dependency Bootstrap first if either is missing.
 
-1. If explicitly approved content does not exist, run Content-First Creation Loop first unless the user has explicitly invoked the rough-prototype bypass.
-2. For a new deck or material restructure, confirm that final-output content approval includes an archetype decision record. If it does not, run the Mandatory Deck Archetype Gate and obtain content approval before final visual work. Under the rough-prototype bypass, create a provisional archetype decision record and continue without approval.
-3. Run Template / Theme Selection before deciding visual grammar.
-4. Use Hallmark to choose a slide-appropriate macrostructure and exhibit form from the action-title claim, analytical question, and available evidence before implementation. Adapt Hallmark's design flow to slides: no website navigation, footer archetypes, browser chrome, mobile-breakpoint checks, or web-theme files unless the requested deliverable is actually a web artifact.
-5. Default to HTML-first: the HTML deck is the source; PDF/PPTX are derivatives only when requested.
-6. If the deck has 5 or more slides, create 2 visually distinct showcase slides first to lock the visual grammar before producing the full deck. Use Hallmark to ensure they establish variety without breaking the selected template.
-7. Use Huashu to implement, render, and visually inspect every slide. If editable PPTX is requested, follow the `huashu-design` editable-PPTX constraints from the first line of HTML.
-8. Use `generate-image` only for non-technical images or general-purpose infographic visuals that materially improve the deck. Run Dependency Bootstrap first if it is missing.
+1. If approved content does not exist, run the Content-First and Blueprint Freeze Loop unless the user explicitly invokes the rough-prototype bypass.
+2. For any deck within the Mandatory Deck Blueprint Gate, confirm that the blueprint is complete, validated, and marked `APPROVED — FROZEN FOR DESIGN`. Do not infer approval from a ghost deck, chat history, or partial content draft.
+3. Confirm that the frozen blueprint contains the archetype decision, evidence register, Detailed Slide Contracts, visual grammar, batch plan, and change-control rules.
+4. Run Template / Theme Selection if the frozen blueprint does not already identify an accessible template. Reopen blueprint approval if the selected template materially changes content capacity or exhibit feasibility.
+5. Use Hallmark to implement the recorded design intent and choose the final slide-appropriate macrostructure within its approved bounds. Adapt Hallmark's design flow to slides: no website navigation, footer archetypes, browser chrome, mobile-breakpoint checks, or web-theme files unless the deliverable is actually a web artifact.
+6. Default to HTML-first: the HTML deck is the source; PDF/PPTX are derivatives only when requested.
+7. If the deck has five or more slides, create two visually distinct showcase slides after blueprint freeze. Use them to lock execution grammar without changing the approved content or exhibit logic.
+8. Produce the deck using `references/batch-production-contract.md`. Create and validate one batch manifest before implementing each batch. Default to batches of exactly three slides unless the blueprint records a different user-approved size.
+9. Compare each completed batch with its slide contracts, run content and visual QA, and verify its bridge to the preceding and following batches before continuing.
+10. Use Huashu to implement, render, and visually inspect every slide. If editable PPTX is requested, follow the `huashu-design` editable-PPTX constraints from the first line of HTML.
+11. Use `generate-image` only for non-technical images or general-purpose infographic visuals that materially improve the deck. Run Dependency Bootstrap first if it is missing.
+
+## Batch Production Protocol
+
+Read `references/batch-production-contract.md` for any multi-batch deck. Use `assets/batch-manifest-template.md` and validate every manifest with `scripts/validate_batch_manifest.py`.
+
+For each batch:
+
+1. Restate the batch's narrative objective, question resolved, slides, evidence dependencies, bridge in, bridge out, and approved exhibit plan.
+2. Confirm that every slide contract is frozen and that required evidence is available at the recorded status.
+3. Implement only the slides assigned to the batch. Do not redesign later slides or rewrite the full story opportunistically.
+4. Compare the implementation against action title, content outline, numbers, caveats, exhibit logic, visual emphasis, speaker narrative, and transition.
+5. Run content QA and visual QA for the batch.
+6. Reread the full title chain and section transitions, not only the active batch.
+7. Mark the batch `PASS` only when it complies with the blueprint and introduces no unresolved narrative drift.
+8. Continue automatically to the next batch only when the user has authorized automatic continuation and the current batch passes. Otherwise present the batch for approval.
+
+## Blueprint Change Control
+
+Use `assets/change-log-template.md` whenever implementation reveals a required change. Do not silently repair content by changing the approved story inside HTML or PPTX.
+
+Reopen architecture approval when changing the governing question, primary archetype, proof sequence, major section order, recommendation, or decision ask. Reopen blueprint approval when changing an action-title claim, key number, evidence status, slide order, principal exhibit logic, adding or removing a core slide, or changing a caveat that affects interpretation.
+
+Allow implementation-level adjustments such as spacing, line breaks, column widths, or equivalent chart styling without reopening approval when they preserve the frozen content and design intent. Record material visual deviations in the batch manifest.
 
 ## Create Documents / Reports
 
@@ -281,8 +347,8 @@ Prioritize issues that affect executive comprehension before minor polish.
 
 For improvement requests, separate findings and edits into `Content` and `Slides/Aesthetic`.
 
-- Improve Content: preserve the existing archetype for localized improvements; rerun the Mandatory Deck Archetype Gate only when the requested change materially alters the governing question, proof sequence, or section architecture; then rewrite action titles, reorder slides, sharpen the executive summary, split or merge overloaded slides, and strengthen evidence framing.
-- Improve Slides: run Template / Theme Selection if no template/theme is set; use Hallmark to establish or repair the visual grammar and anti-slop discipline; then use Huashu to improve hierarchy, simplify crowded slides, align charts/tables, improve image use, render, and prepare the requested export.
+- Improve Content: preserve the existing archetype for localized improvements; rerun the Mandatory Deck Archetype Gate only when the requested change materially alters the governing question, proof sequence, or section architecture. For full-deck or multi-batch changes, revise and reapprove the Deck Blueprint before implementation. Then rewrite action titles, reorder slides, sharpen the executive summary, split or merge overloaded slides, and strengthen evidence framing.
+- Improve Slides: run Template / Theme Selection if no template/theme is set; use Hallmark to establish or repair the visual grammar and anti-slop discipline; then use Huashu to improve hierarchy, simplify crowded slides, align charts/tables, improve image use, render, and prepare the requested export. Preserve the frozen blueprint unless the user explicitly authorizes content changes; route discovered content defects through Blueprint Change Control.
 
 When a change is important, show before/after pairs for titles, ordering, or visual direction.
 
@@ -292,6 +358,8 @@ Before calling the work complete, run only the gates applicable to the active mo
 
 - **Content QA** — Apply to `Create Content`, `Review Content`, `Improve Content`, and the approved or provisional content underlying a final artifact. For full-deck work, confirm the ghost deck is the shortest complete argument, the action-title story passes, one-message-per-slide passes, the executive summary is recommendation-led, evidence supports claims, and every slide answers "so what?" For localized work, test only the affected content and its immediate narrative context.
 - **Archetype QA** — Apply only when the Mandatory Deck Archetype Gate applies. Confirm one primary archetype is named; its governing question matches the required decision; its proof sequence drives the ghost deck; borrowed modules are explicit and limited; and the deck does not become a frankendeck. Allow a clearly marked provisional record for a rough prototype.
+- **Blueprint QA** — Apply when the Mandatory Deck Blueprint Gate applies. Confirm that the brief, evidence foundation, archetype, narrative architecture, ghost deck, Detailed Slide Contracts, visual grammar, batch plan, and change-control rules are complete. Run `scripts/validate_blueprint.py`, reconcile it with the evidence register, apply `references/blueprint-qa-rubric.md`, and require `APPROVED — FROZEN FOR DESIGN` before final visual production.
+- **Batch QA** — Apply to every multi-batch production. Confirm exact batch size, frozen slide contracts, evidence readiness, narrative objective, bridge in and out, content fidelity, visual fidelity, full title-chain continuity, and absence of unlogged changes. Validate the batch manifest before marking the batch `PASS`.
 - **Slide QA** — Apply to `Create Slides`, `Review Slides`, and `Improve Slides`. Confirm template fidelity, Hallmark scores of at least 3 on all six axes, truthful copy, content-appropriate exhibits, readable text, clear hierarchy, consistent design, and no invented metrics, generic card grids, incoherent overlap, or decorative filler.
 - **Document QA** — Apply to `Create Documents / Reports`. Confirm fidelity to approved or explicitly provisional content, template consistency, heading and evidence integrity, readable formatting, working links where applicable, and no unsupported claims.
 - **HTML QA** — Apply only when HTML slide or document output is created or changed. Render the artifact, capture screenshots, and check console errors.
@@ -313,9 +381,12 @@ Do not use `generate-image` for technical diagrams, process flowcharts, system a
 
 - Language follows the user's prompt.
 - If no format is specified for visual slides, produce HTML-first.
+- For full-deck or multi-batch production, create and freeze a validated Deck Blueprint before showcase or visual implementation.
+- Default multi-batch production to exactly three slides per batch unless the user approves another size.
 - If no template/theme is specified for any final artifact, ask Template / Theme Selection and wait for the user to choose a template/theme or explicitly select `default`.
 - Do not use a universal default archetype. Select the archetype from the governing management question and proof sequence, not from the topic, industry, audience label, or visual style.
 - Do not use consulting-neutral unless the user explicitly selects `default`.
 - If the user asks for content only, do not create slide files.
-- If the user asks for any final artifact from weak, missing, candidate, ambiguous, or unapproved content, run Content-First Creation Loop first unless the documented rough-prototype bypass applies.
+- If the user asks for any final artifact from weak, missing, candidate, ambiguous, or unapproved content, run the Content-First and Blueprint Freeze Loop first unless the documented rough-prototype bypass applies.
 - Do not assume which content becomes the document or slide source; require explicit user confirmation of the source of truth before creating final output.
+- Do not let an active design batch invent content, redefine evidence, or alter the governing narrative. Route material changes through Blueprint Change Control.

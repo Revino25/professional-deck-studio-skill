@@ -1,0 +1,2 @@
+evidence_id,claim,source,source_date,scope,unit,status,calculation,limitation,slide_ids,owner,last_verified
+EVD-001,{{CLAIM}},{{SOURCE_PATH_OR_URL}},{{YYYY-MM-DD}},{{SCOPE}},{{UNIT}},OBSERVED,{{CALCULATION_OR_NA}},{{LIMITATION_OR_NA}},S01,{{OWNER}},{{YYYY-MM-DD}}
